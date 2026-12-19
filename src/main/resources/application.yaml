@@ -9,6 +9,7 @@ spring:
 
   jpa:
     hibernate:
+      # Flyway manages schema creation/evolution; Hibernate only validates entity mappings
       ddl-auto: validate
     open-in-view: false
 
@@ -22,5 +23,30 @@ spring:
       properties:
         spring.json.trusted.packages: "com.ebanking.transactions.dto"
         spring.json.value.default.type: "com.ebanking.transactions.dto.TransactionEvent"
+
+  # In-memory Caffeine cache to avoid repeated external API calls for identical currency pairs
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=1h
+
+app:
+  security:
+    # HMAC-SHA256 signing secret (minimum 32 characters); injected via Kubernetes Secret in production
+    jwt-secret: "super-secret-ebanking-signing-key-32-chars-min!"
+  exchange-rate:
+    # Third-party foreign exchange provider endpoint
+    base-url: "https://api.frankfurter.dev"
+
+# Expose health and metrics endpoints for Kubernetes liveness/readiness probes and observability
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
 
 

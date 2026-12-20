@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 /**
@@ -18,8 +19,8 @@ public class GlobalExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
 
-    @ExceptionHandler(IllegalStateException.class)
-    public ProblemDetail handleUpstreamFailure(IllegalStateException ex) {
-        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_GATEWAY, ex.getMessage());
+    @ExceptionHandler({IllegalStateException.class, RestClientException.class})
+    public ProblemDetail handleUpstreamFailure(Exception ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_GATEWAY, "External exchange rate provider error: " + ex.getMessage());
     }
 }

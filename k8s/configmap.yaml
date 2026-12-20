@@ -5,4 +5,4 @@ metadata:
 data:
   SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres-service:5432/ebanking"
   SPRING_KAFKA_BOOTSTRAP_SERVERS: "kafka-service:9092"
-  APP_EXCHANGE_RATE_BASE_URL: "https://frankfurter.dev"
+  APP_EXCHANGE_RATE_BASE_URL: "https://api.frankfurter.dev"

@@ -1,0 +1,35 @@
+version: 2.1
+
+jobs:
+  build-and-test:
+    machine:
+      image: ubuntu-2404:current
+    resource_class: medium
+    steps:
+      - checkout
+
+      - restore_cache:
+          keys:
+            - maven-deps-{{ checksum "pom.xml" }}
+            - maven-deps-
+
+      - run:
+          name: Install Java 21 & Run Unit + Testcontainers Integration Tests
+          command: |
+            sudo apt-get update && sudo apt-get install -y openjdk-21-jdk
+            export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+            chmod +x mvnw
+            ./mvnw test
+
+      - save_cache:
+          paths:
+            - ~/.m2
+          key: maven-deps-{{ checksum "pom.xml" }}
+
+      - store_test_results:
+          path: target/surefire-reports
+
+workflows:
+  ci-pipeline:
+    jobs:
+      - build-and-test

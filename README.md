@@ -1,6 +1,6 @@
 # E-Banking Money Account Transactions Microservice
 
-[![CircleCI](https://circleci.com)](https://app.circleci.com/pipelines/github/Samin-15/ebanking-transaction-service)
+**CI/CD Pipeline (CircleCI):** [View Passing Build Pipeline](https://app.circleci.com/pipelines/github/Samin-15?useNewPipelines=true)
 
 A cloud-native Java / Spring Boot microservice that consumes multi-currency money account transactions from Apache Kafka, persists them into PostgreSQL, and exposes a JWT-secured, paginated REST API returning monthly transactions alongside live converted credit and debit page totals.
 
